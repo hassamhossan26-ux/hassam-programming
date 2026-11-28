@@ -2,51 +2,95 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسام البرمجة</title>
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #10152f, #263b70);
-    color: white;
-    text-align: center;
-}
-header { padding: 65px 15px; }
-h1 { font-size: 38px; color: #55d6ff; }
-section {
-    background: #ffffff12;
-    margin: 20px;
-    padding: 25px;
-    border-radius: 15px;
-}
-h2 { color: #55d6ff; }
-footer { padding: 25px; color: #ccc; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#10152f;color:white}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#10152f,#263b70)}
+h1{color:#55d6ff}
+main{max-width:950px;margin:auto;padding:20px}
+.card,.editor{background:#ffffff12;padding:20px;margin:15px 0;border-radius:15px}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+button{background:#087eaa;color:white;border:0;padding:12px 18px;border-radius:9px;font-size:16px;cursor:pointer}
+button:hover{background:#0aa6d8}
+input,textarea{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;border:1px solid #777;font-size:16px}
+label{display:block;color:#55d6ff}
+iframe{width:100%;height:360px;background:white;border:0;border-radius:10px}
+footer{text-align:center;padding:25px;color:#ccc}
 </style>
 </head>
 <body>
 <header>
 <h1>حسام البرمجة</h1>
-<p>أهلاً بيكم في موقعي الشخصي</p>
+<p>منصتك البسيطة لتصميم المواقع بنفسك</p>
 </header>
-<section>
-<h2>تصميم المواقع</h2>
-<p>تعلم تصميم وتطوير مواقع الإنترنت.</p>
-</section>
-<section>
-<h2>لغة Python</h2>
-<p>تعلم البرمجة من الصفر خطوة بخطوة.</p>
-</section>
-<section>
-<h2>الأمن السيبراني</h2>
-<p>تعلم حماية المواقع والأنظمة بطريقة أخلاقية.</p>
-</section>
-<section>
-<h2>ZERO BOT</h2>
-<p>مشروع تعليمي في البرمجة والأمن الرقمي.</p>
-</section>
-<footer>
-© 2026 حسام البرمجة
-</footer>
+<main>
+<div class="card">
+<h2>اختار نوع الموقع</h2>
+<div class="templates">
+<button onclick="choose('مطعم','أهلاً بيك في مطعمنا','اكتشف أشهى الوجبات عندنا')">🍔 موقع مطعم</button>
+<button onclick="choose('متجر ملابس','أحدث الملابس','اكتشف تشكيلتنا الجديدة')">👕 متجر ملابس</button>
+<button onclick="choose('شركة','مرحباً بك في شركتنا','نقدم خدمات مميزة لعملائنا')">🏢 موقع شركة</button>
+<button onclick="choose('معرض أعمال','أهلاً بيكم في معرض أعمالي','هنا هتشوف نماذج من شغلي')">🎨 معرض أعمالي</button>
+</div>
+</div>
+
+<div class="editor">
+<h2>محرر التصميم</h2>
+<label>اسم الموقع</label>
+<input id="siteName" value="موقعي الجديد">
+<label>العنوان الرئيسي</label>
+<input id="heading" value="أهلاً بيكم">
+<label>وصف الموقع</label>
+<textarea id="description">اكتب وصف موقعك هنا</textarea>
+<label>لون الموقع</label>
+<input id="color" type="color" value="#087eaa">
+<button onclick="preview()">معاينة التصميم</button>
+<button onclick="downloadSite()">تنزيل الموقع</button>
+</div>
+
+<div class="card">
+<h2>معاينة موقعك</h2>
+<iframe id="preview"></iframe>
+</div>
+</main>
+<footer>© 2026 حسام البرمجة</footer>
+
+<script>
+function choose(type,title,description){
+document.getElementById('siteName').value=type;
+document.getElementById('heading').value=title;
+document.getElementById('description').value=description;
+preview();
+}
+function makeHTML(){
+let name=document.getElementById('siteName').value;
+let heading=document.getElementById('heading').value;
+let description=document.getElementById('description').value;
+let color=document.getElementById('color').value;
+return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${name}</title>
+<style>body{font-family:Arial;text-align:center;margin:0;background:#f4f4f4}
+header{background:${color};color:white;padding:55px 15px}
+h1{font-size:36px}p{font-size:20px}</style></head>
+<body><header><h1>${heading}</h1><p>${description}</p></header>
+<h2>${name}</h2></body></html>`;
+}
+function preview(){
+document.getElementById('preview').srcdoc=makeHTML();
+}
+function downloadSite(){
+let file=new Blob([makeHTML()],{type:'text/html;charset=utf-8'});
+let link=document.createElement('a');
+link.href=URL.createObjectURL(file);
+link.download='my-website.html';
+link.click();
+URL.revokeObjectURL(link.href);
+}
+preview();
+</script>
 </body>
 </html>
